@@ -1,0 +1,93 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "637af4d0f7db4363a2aa02ee9e9cac9d",
+    "entities": [
+      {
+        "tableName": "captured_callers",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`normalizedNumber` TEXT NOT NULL, `displayNumber` TEXT NOT NULL, `cnapName` TEXT, `localOverrideName` TEXT, `contactName` TEXT, `isSavedContact` INTEGER NOT NULL, `source` TEXT NOT NULL, `sourceColumn` TEXT, `lastCallTimestamp` INTEGER NOT NULL, `lastCallType` INTEGER NOT NULL, `callCount` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, PRIMARY KEY(`normalizedNumber`))",
+        "fields": [
+          {
+            "fieldPath": "normalizedNumber",
+            "columnName": "normalizedNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "displayNumber",
+            "columnName": "displayNumber",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "cnapName",
+            "columnName": "cnapName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "localOverrideName",
+            "columnName": "localOverrideName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "contactName",
+            "columnName": "contactName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "isSavedContact",
+            "columnName": "isSavedContact",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "source",
+            "columnName": "source",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceColumn",
+            "columnName": "sourceColumn",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "lastCallTimestamp",
+            "columnName": "lastCallTimestamp",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "lastCallType",
+            "columnName": "lastCallType",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "callCount",
+            "columnName": "callCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "normalizedNumber"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '637af4d0f7db4363a2aa02ee9e9cac9d')"
+    ]
+  }
+}
