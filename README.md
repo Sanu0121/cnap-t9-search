@@ -11,6 +11,12 @@ On Indian mobile networks, TRAI CNAP displays the caller's registered name for u
 - **100% local storage:** Indexed entries are stored solely in a private on-device Room SQLite database.
 - **No analytics, ads, or third-party trackers.**
 
+## UI Previews (Sample Data)
+
+| T9 Dialpad & CNAP Search | Schema Inspector & Setup |
+| :---: | :---: |
+| <img src="docs/screenshots/home-t9-preview.png" width="280" alt="CNAP T9 Search Home UI Preview" /> | <img src="docs/screenshots/schema-inspector-preview.png" width="280" alt="Schema Inspector UI Preview" /> |
+
 ## How Caller Resolution Works
 All sources are merged by normalized phone number (matching Indian `+91` / `0` prefixes to a 10-digit key):
 

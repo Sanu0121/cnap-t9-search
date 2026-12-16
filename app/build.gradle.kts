@@ -1,8 +1,21 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
 }
+
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
+fun signingProp(propKey: String, envKey: String): String? =
+    keystoreProperties.getProperty(propKey)?.takeIf { it.isNotBlank() }
+        ?: System.getenv(envKey)?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.local.cnapt9"
@@ -18,10 +31,34 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    val releaseStorePath = signingProp("storeFile", "CNAP_KEYSTORE_PATH")
+    val releaseStorePass = signingProp("storePassword", "CNAP_KEYSTORE_PASSWORD")
+    val releaseKeyAlias = signingProp("keyAlias", "CNAP_KEY_ALIAS")
+    val releaseKeyPass = signingProp("keyPassword", "CNAP_KEY_PASSWORD")
+    val hasReleaseSigning = releaseStorePath != null &&
+        file(releaseStorePath).exists() &&
+        releaseStorePass != null &&
+        releaseKeyAlias != null &&
+        releaseKeyPass != null
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = file(releaseStorePath!!)
+                storePassword = releaseStorePass
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPass
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            if (hasReleaseSigning) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
